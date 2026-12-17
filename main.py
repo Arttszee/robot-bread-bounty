@@ -18,8 +18,12 @@ for x0,x1 in [(392,250),(632,774)]:  # arms to tray
  d.line([(x0*s,620*s),(x1*s,720*s)],fill=(120,132,150,255),width=42*s)
  d.ellipse([(x1-34)*s,692*s,(x1+34)*s,760*s],fill=(226,232,238,255),outline=(90,100,118,255),width=6*s)
 d.rounded_rectangle([270*s,735*s,754*s,775*s],18*s,fill=(150,104,70,255))  # tray
-d.rounded_rectangle([372*s,640*s,652*s,745*s],55*s,fill=(232,164,92,255),outline=(176,110,58,255),width=6*s)  # bread
+d.polygon([(372*s,745*s),(372*s,680*s),(470*s,632*s),(600*s,648*s),(652*s,700*s),(652*s,745*s)],fill=(232,164,92,255),outline=(176,110,58,255))  # lopsided sourdough
 for bx in (440,512,584): d.arc([(bx-34)*s,648*s,(bx+34)*s,706*s],200,340,fill=(176,110,58,255),width=8*s)
+import random; random.seed(7)
+for _ in range(90):  # flour dust on head, apron and table
+ fx=random.uniform(320,704)*s; fy=random.uniform(200,780)*s; r=random.uniform(2,6)*s
+ d.ellipse([fx-r,fy-r,fx+r,fy+r],fill=(255,255,255,150))
 for sx in (440,512,584):  # steam curls
  pts=[(sx*s+np.sin(t/22)*16*s,(620-t)*s) for t in range(0,110,4)]; d.line(pts,fill=(255,255,255,190),width=9*s)
 img=img.filter(ImageFilter.GaussianBlur(1)).resize((W,H),Image.LANCZOS)
